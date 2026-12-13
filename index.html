@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Hemnath & Hemasri — Wedding Invitation</title>
+  
+  <!-- Google Fonts for Editorial Luxury Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Floating Petals Container -->
+    <div class="petals-layer" id="petals-layer"></div>
+
+    <!-- Floating Music Button -->
+    <button class="music-pill" id="music-toggle" aria-label="Toggle Background Music">
+      <span class="music-dot"></span>
+      <span id="music-label">MUSIC OFF</span>
+    </button>
+
+    <!-- Background Audio (Replace src with your own MP3 track) -->
+    <audio id="bg-music" loop preload="none">
+      <source src="Kondattam song lyrics_ .mp3.mp4" type="audio/mpeg">
+    </audio>
+
+    <!-- 1. WAX SEAL ENVELOPE COVER -->
+    <div id="envelope-screen">
+      <div class="flap-left"></div>
+      <div class="flap-right"></div>
+      <div class="flap-bottom"></div>
+      <div class="flap-top"></div>
+
+      <div class="env-header">
+        <div class="env-monogram">R &amp; S</div>
+        <div class="env-subtitle">WEDDING INVITATION</div>
+      </div>
+
+      <div class="wax-seal-wrapper" id="open-envelope-btn">
+        <div class="wax-seal">
+          <div class="wax-seal-inner">R&S</div>
+        </div>
+        <div class="tap-hint">TAP THE SEAL TO OPEN</div>
+      </div>
+
+      <div style="height: 24px;"></div>
+    </div>
+
+    <!-- 2. HERO & INVITATION INTRO -->
+    <section class="hero-section">
+      <div class="hero-monogram">R &amp; S</div>
+      <div class="cordially">
+        YOU'RE
+        <span>CORDIALLY</span>
+        INVITED
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="deity-emblem">✝️</div>
+      <p class="tamil-verse">
+        <strong>Marriage Invitation</strong>
+      </p>
+
+      <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.6;">
+        With the blessings of the Almighty and our beloved families,<br>
+        we joyfully invite you to grace the wedding of
+      </p>
+
+      <div class="couple-names">
+        <div class="person-block">
+          <h2>V Rajkumar</h2>
+          <p>S/o Mr. D. Vimal Raj &amp; Mrs. V. Jacqueline</p>
+        </div>
+        <div class="ampersand">&amp;</div>
+        <div class="person-block">
+          <h2>R Swetha</h2>
+          <p>D/o Mr. S. Rajan &amp; Mrs. R. Violet Mary</p>
+        </div>
+      </div>
+
+      <div class="scroll-cue">↓ SCROLL TO REVEAL ↓</div>
+    </section>
+
+    <!-- 3. SAVE THE DATE (SCRATCH CARDS + COUNTDOWN) -->
+    <section id="save-the-date">
+      <div class="eyebrow">THE DATE</div>
+      <h2 class="section-title">Save the Date</h2>
+      <p style="font-size: 0.92rem; color: var(--text-muted);">Scratch below to reveal our wedding date</p>
+
+      <div class="scratch-grid">
+        <div class="scratch-card">
+          <span class="label">MONTH</span>
+          <span class="value">January</span>
+          <canvas class="scratch-canvas" data-label="Month"></canvas>
+        </div>
+        <div class="scratch-card">
+          <span class="label">DAY</span>
+          <span class="value">15</span>
+          <canvas class="scratch-canvas" data-label="Day"></canvas>
+        </div>
+        <div class="scratch-card">
+          <span class="label">YEAR</span>
+          <span class="value">2027</span>
+          <canvas class="scratch-canvas" data-label="Year"></canvas>
+        </div>
+      </div>
+
+      <p style="font-style: italic; font-size: 1.05rem; margin-top: 10px;">
+        A new chapter, woven with two hearts and the blessings of family
+      </p>
+      <div class="eyebrow" style="margin-top: 8px; color: var(--text-muted);">
+        THIRUMANAM &bull; 15.01.2027 &bull; CHENNAI
+      </div>
+
+      <!-- Live Countdown -->
+      <div class="countdown-grid">
+        <div class="count-box">
+          <div class="count-num" id="cd-days">32</div>
+          <div class="count-label">DAYS</div>
+        </div>
+        <div class="count-box">
+          <div class="count-num" id="cd-hours">13</div>
+          <div class="count-label">HOURS</div>
+        </div>
+        <div class="count-box">
+          <div class="count-num" id="cd-mins">03</div>
+          <div class="count-label">MINS</div>
+        </div>
+        <div class="count-box">
+          <div class="count-num" id="cd-secs">00</div>
+          <div class="count-label">SECS</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- 4. OUR LITTLE STORY CAROUSEL -->
+    <section id="our-story">
+      <div class="eyebrow">OUR STORY</div>
+      <h2 class="section-title">Our Little Story</h2>
+      <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.55;">
+        Two hearts, two families, one beautiful beginning — and a new chapter waiting to unfold.
+      </p>
+
+      <div class="story-card" id="story-touch-area">
+        <div class="story-image-box">
+          <img id="story-img" src="" alt="Couple Story Milestone" />
+        </div>
+        <div class="story-caption" id="story-caption"></div>
+
+        <div class="story-controls">
+          <button class="nav-circle" id="prev-story" aria-label="Previous slide">&#8592;</button>
+          <span class="story-counter" id="story-counter">01 / 05 &bull; SWIPE OR TAP</span>
+          <button class="nav-circle" id="next-story" aria-label="Next slide">&#8594;</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- 5. SACRED CEREMONIES -->
+    <section id="ceremonies">
+      <div class="eyebrow">THE CELEBRATIONS UNFOLD</div>
+      <h2 class="section-title">Sacred Ceremonies</h2>
+
+      <!-- DAY 1: WEDDING -->
+      <div style="margin-top: 24px;">
+        <div class="eyebrow">DAY 1 - AFTERNOON</div>
+        <h3 class="section-title" style="font-size: 2.1rem; margin-bottom: 0;">Wedding</h3>
+      </div>
+
+      <div class="event-card">
+        <div class="event-banner wedding-theme">
+          <h3>Marriage</h3>
+          <div class="banner-date">FRI | 15 | JANUARY 2027</div>
+          <div class="banner-date" style="font-size: 0.72rem; opacity: 0.9;">1:00 PM – 2:30 PM</div>
+        </div>
+        <div class="event-body">
+          <div class="eyebrow">FRIDAY, 15 JANUARY 2027 &bull; 12:30 PM ONWARDS</div>
+          <div class="venue-name">
+            Shrine of our Lady of Health &<br>
+            St. Thomas The Apostle<br>
+            Little Mount, Saidapet, Chennai-600015
+          </div>
+          <a class="map-btn" href="https://maps.app.goo.gl/KM9SXEkVqv6yQmo88" target="_blank" rel="noopener">
+            📍 VIEW ON MAP
+          </a>
+
+          <div class="schedule-list">
+            <div class="schedule-row">
+              <span class="schedule-time">12:30 PM</span>
+              <span class="schedule-event">Welcoming</span>
+            </div>
+            <div class="schedule-row">
+              <span class="schedule-time">1:00 – 2:30 PM</span>
+              <span class="schedule-event">Marriage</span>
+            </div>
+            <div class="schedule-row">
+              <span class="schedule-time">3:00 PM</span>
+              <span class="schedule-event">Blessings</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 2: RECEPTION -->
+      <div style="margin-top: 38px;">
+        <div class="eyebrow">DAY 1 - EVENING</div>
+        <h3 class="section-title" style="font-size: 2.1rem; margin-bottom: 0;">Reception</h3>
+      </div>
+
+      <div class="event-card">
+        <div class="event-banner reception-theme">
+          <h3>Reception</h3>
+          <div class="banner-date">FRIDAY | 15 | JANUARY 2027</div>
+          <div class="banner-date" style="font-size: 0.72rem; opacity: 0.9;">6:00 PM ONWARDS</div>
+        </div>
+        <div class="event-body">
+          <div class="eyebrow">FRIDAY, 15 JANUARY 2027 &bull; FROM 6:00 PM ONWARDS</div>
+          <div class="venue-name">
+            Muthalvar Thirumana Mandapam<br>
+            Karpaga Vinayagar Kovil Street,<br>
+            Alandur, Chennai-600016
+          </div>
+          <a class="map-btn" href="https://maps.app.goo.gl/tov8vm3UPr6Ko95i8" target="_blank" rel="noopener">
+            📍 VIEW ON MAP
+          </a>
+
+          <div class="schedule-list">
+            <div class="schedule-row">
+              <span class="schedule-time">6:00 PM</span>
+              <span class="schedule-event">Welcoming</span>
+            </div>
+            <div class="schedule-row">
+              <span class="schedule-time">6:30 PM</span>
+              <span class="schedule-event">Celebrations</span>
+            </div>
+            <div class="schedule-row">
+              <span class="schedule-time">7:00 PM</span>
+              <span class="schedule-event">Wedding Feast</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CLOSING FOOTER -->
+    <footer>
+      <div class="om-symbol">✝️</div>
+      <p class="closing-note1">
+        With  Best  Complemetns  From
+      </p>
+      <p class="closing-note2">
+        R.Nitesh, I. Sam Austin, I. Pricilla Evangeline<br>
+        A. Krittika Mary, A. Catherine Mary<br>
+        J. Gavin Grover, J. Giana Scarlet<br>
+        R. Akash, R. Thomas, S. Dharshini
+      </p>
+      <p class="closing-note">
+        Bound by sacred vows, blessed by two loving families, and graced by the Almighty — we begin our forever with grateful, joyful hearts.<br><br>
+        We cannot wait to celebrate this beautiful chapter with you.
+      </p>
+      <div class="footer-names">
+        V Rajkumar<br>
+        <span style="font-size: 1.4rem; color: var(--gold);">&amp;</span><br>
+        R Swetha
+      </div>
+      <div class="eyebrow" style="margin-top: 28px; color: var(--text-muted);">Made with love</div>
+    </footer>
+  </div>
+
+  <script>
+    /* ================= 1. ENVELOPE OPEN & MUSIC ================= */
+    const envelopeScreen = document.getElementById('envelope-screen');
+    const openBtn = document.getElementById('open-envelope-btn');
+    const bgMusic = document.getElementById('bg-music');
+    const musicToggle = document.getElementById('music-toggle');
+    const musicLabel = document.getElementById('music-label');
+    let isPlaying = false;
+
+    function updateMusicUI(playing) {
+      isPlaying = playing;
+      musicLabel.textContent = playing ? 'MUSIC ON' : 'MUSIC OFF';
+      musicToggle.classList.toggle('playing', playing);
+    }
+
+    openBtn.addEventListener('click', () => {
+      envelopeScreen.classList.add('opening');
+      bgMusic.play().then(() => updateMusicUI(true)).catch(() => {});
+      setTimeout(() => {
+        envelopeScreen.classList.add('opened');
+      }, 650);
+    });
+
+    musicToggle.addEventListener('click', () => {
+      if (isPlaying) {
+        bgMusic.pause();
+        updateMusicUI(false);
+      } else {
+        bgMusic.play().then(() => updateMusicUI(true)).catch(() => {});
+      }
+    });
+
+    /* ================= 2. FALLING FLORAL PETALS ================= */
+    const petalsLayer = document.getElementById('petals-layer');
+    const petalIcons = ['🌸', '✨', '🌼'];
+    for (let i = 0; i < 14; i++) {
+      const p = document.createElement('span');
+      p.className = 'petal';
+      p.textContent = petalIcons[i % petalIcons.length];
+      p.style.left = Math.random() * 100 + '%';
+      p.style.animationDuration = (7 + Math.random() * 7) + 's';
+      p.style.animationDelay = (Math.random() * 6) + 's';
+      petalsLayer.appendChild(p);
+    }
+
+    /* ================= 3. SCRATCH TO REVEAL CARDS ================= */
+    document.querySelectorAll('.scratch-canvas').forEach((canvas) => {
+      const ctx = canvas.getContext('2d');
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width || 115;
+      canvas.height = rect.height || 92;
+
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, '#c8b0d6');
+      grad.addColorStop(1, '#a98cb9');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '600 11px Montserrat, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(canvas.dataset.label, canvas.width / 2, canvas.height / 2 - 4);
+      ctx.font = '400 8px Montserrat, sans-serif';
+      ctx.fillText('✦ SCRATCH', canvas.width / 2, canvas.height / 2 + 11);
+
+      let scratching = false;
+      let strokes = 0;
+
+      function scratch(x, y) {
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(x, y, 16, 0, Math.PI * 2);
+        ctx.fill();
+        strokes++;
+        if (strokes > 28) {
+          canvas.classList.add('cleared');
+        }
+      }
+
+      function getPos(e) {
+        const r = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - r.left, y: clientY - r.top };
+      }
+
+      canvas.addEventListener('mousedown', (e) => { scratching = true; const p = getPos(e); scratch(p.x, p.y); });
+      window.addEventListener('mouseup', () => { scratching = false; });
+      canvas.addEventListener('mousemove', (e) => { if (scratching) { const p = getPos(e); scratch(p.x, p.y); } });
+
+      canvas.addEventListener('touchstart', (e) => { scratching = true; const p = getPos(e); scratch(p.x, p.y); }, { passive: true });
+      canvas.addEventListener('touchend', () => { scratching = false; });
+      canvas.addEventListener('touchmove', (e) => { if (scratching) { const p = getPos(e); scratch(p.x, p.y); } }, { passive: true });
+    });
+
+    /* ================= 4. LIVE COUNTDOWN TIMER ================= */
+    const weddingDate = new Date('2027-01-15').getTime();
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, weddingDate - now);
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / 1000 / 60) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* ================= 5. STORY SLIDER (TAP + SWIPE) ================= */
+    const stories = [
+      {
+        img: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80',
+        caption: 'We met as college classmates. 🎓'
+      },
+      {
+        img: 'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80',
+        caption: 'We became friends, then best friends. 🤍'
+      },
+      {
+        img: 'https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=800&q=80',
+        caption: 'Somewhere along the way, we fell in love. ❤️'
+      },
+      {
+        img: 'https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=800&q=80',
+        caption: 'Building our dreams & lives together. ✈️'
+      },
+      {
+        img: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80',
+        caption: 'Two families, one love, and now... forever. 💍❤️'
+      }
+    ];
+
+    let currentSlide = 0;
+    const storyImg = document.getElementById('story-img');
+    const storyCaption = document.getElementById('story-caption');
+    const storyCounter = document.getElementById('story-counter');
+
+    function renderSlide(index) {
+      currentSlide = (index + stories.length) % stories.length;
+      storyImg.style.opacity = 0.2;
+      setTimeout(() => {
+        storyImg.src = stories[currentSlide].img;
+        storyCaption.textContent = stories[currentSlide].caption;
+        storyCounter.textContent = `0${currentSlide + 1} / 0${stories.length} • SWIPE OR TAP`;
+        storyImg.style.opacity = 1;
+      }, 150);
+    }
+
+    renderSlide(0);
+    document.getElementById('prev-story').addEventListener('click', () => renderSlide(currentSlide - 1));
+    document.getElementById('next-story').addEventListener('click', () => renderSlide(currentSlide + 1));
+
+    let touchStartX = 0;
+    const touchArea = document.getElementById('story-touch-area');
+    touchArea.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    touchArea.addEventListener('touchend', (e) => {
+      const diffX = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diffX) > 40) {
+        renderSlide(diffX < 0 ? currentSlide + 1 : currentSlide - 1);
+      }
+    }, { passive: true });
+  </script>
+</body>
+</html>
